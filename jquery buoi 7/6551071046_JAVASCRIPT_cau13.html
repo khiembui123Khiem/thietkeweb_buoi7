@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau13</title>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+     <script>
+        $(document).ready(function(){
+            $("#toggleEye").click(function(){
+                var type = $("#password").attr("type");
+
+                if(type === "password"){
+                    $("#password").attr("type", "text");
+                    $(this).removeClass("fa-eye").addClass("fa-eye-slash");
+                } else {
+                    $("#password").attr("type", "password");
+                    $(this).removeClass("fa-eye-slash").addClass("fa-eye");
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <label for="password">Password:</label>
+    <input type="password" id="password" placeholder="Nhập mật khẩu">
+    <span id = "eye">
+        <i class="fa-solid fa-eye" id="toggleEye"></i>
+    </span>
+
+   
+</body>
+</html>

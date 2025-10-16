@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation Exercise</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            margin: 30px;
+            font-family: Arial, sans-serif;
+        }
+        form {
+            width: 350px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        input, select {
+            width: 100%;
+            margin: 5px 0 15px 0;
+            padding: 8px;
+            font-size: 14px;
+        }
+        button {
+            padding: 8px 16px;
+            margin-right: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Personal Information</h2>
+<form id="registerForm">
+    <label>Enter name*:</label>
+    <input type="text" id="name" placeholder="Nhập tên của bạn">
+
+    <label>Sex*:</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+
+    <label>Enter email address*:</label>
+    <input type="text" id="email" placeholder="example@gmail.com">
+
+    <label>Enter birthday (mm/dd/yyyy)*:</label>
+    <input type="text" id="birthday" placeholder="mm/dd/yyyy">
+
+    <label>Enter 5-digit ZIP code*:</label>
+    <input type="text" id="zipcode" placeholder="Ví dụ: 70000">
+
+    <div style="text-align:center;">
+        <button type="button" id="finish">Finish</button>
+        <button type="button" id="clear">Clear</button>
+    </div>
+</form>
+
+<script>
+$(document).ready(function(){
+
+    $("#clear").click(function(){
+        $("#registerForm")[0].reset(); 
+    });
+
+
+    $("#finish").click(function(){
+        let name = $("#name").val().trim();
+        let gender = $("input[name='gender']:checked").val();
+        let email = $("#email").val().trim();
+        let birthday = $("#birthday").val().trim();
+        let zipcode = $("#zipcode").val().trim();
+
+ 
+        if(name === "" || !gender || email === "" || birthday === "" || zipcode === ""){
+            alert(" Vui lòng điền đầy đủ tất cả các trường có dấu *!");
+            return;
+        }
+
+
+        let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if(!emailPattern.test(email)){
+            alert(" Email không hợp lệ! Hãy nhập đúng định dạn");
+            return;
+        }
+
+ 
+        let datePattern = /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/;
+        if(!datePattern.test(birthday)){
+            alert("Ngày sinh không hợp lệ! Hãy nhập theo dạng mm/dd/yyyy");
+            return;
+        } else {
+            let dateParts = birthday.split("/");
+            let month = parseInt(dateParts[0]);
+            let day = parseInt(dateParts[1]);
+            let year = parseInt(dateParts[2]);
+            let currentYear = new Date().getFullYear();
+            if(year > currentYear){
+                alert(" Năm sinh không được lớn hơn năm hiện tại!");
+                return;
+            }
+        }
+
+        
+        let zipPattern = /^\d{5}$/;
+        if(!zipPattern.test(zipcode)){
+            alert("Zip code phải gồm đúng 5 chữ số!");
+            return;
+        }
+
+  
+        alert(" Dữ liệu hợp lệ! Cảm ơn bạn đã hoàn thành form.");
+    });
+});
+</script>
+
+</body>
+</html>

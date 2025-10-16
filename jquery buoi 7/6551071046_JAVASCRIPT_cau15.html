@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau15</title>
+    <style>
+        table {
+            text-align: center;
+            border-collapse: collapse;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-top: none;
+         }
+        .tab-content.active {
+             display: block;
+        }
+    </style>
+     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+       <script>
+    $(document).ready(function () {
+      $('button').click(function () {
+        $('button').removeClass('active');
+        $('.tab-content').removeClass('active');
+        $(this).addClass('active');
+        const id = $(this).attr('id').replace('btn-', 'tab-');
+        $('#' + id).addClass('active');
+      });
+    });
+  </script>
+</head>
+<body>
+   
+  <table border="1">
+    <tr>
+      <th><button id="btn-thongtinchinh" class="active">Thông Tin Chính</button></th>
+      <th><button id="btn-hinhanh">Hình Ảnh</button></th>
+      <th><button id="btn-seo">SEO</button></th>
+    </tr>
+  </table>
+
+  <div id="tab-thongtinchinh" class="tab-content active">Tab thông tin chính phủ</div>
+  <div id="tab-hinhanh" class="tab-content">Tab hình ảnh</div>
+  <div id="tab-seo" class="tab-content">Tab SEO</div>
+
+</body>
+</html>

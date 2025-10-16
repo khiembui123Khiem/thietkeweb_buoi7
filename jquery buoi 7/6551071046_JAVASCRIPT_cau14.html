@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau14</title>
+     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+     <script>
+        $(document).ready(function(){
+            $("#but1").click(function(){
+                $("body").css("background-color","black");
+                $("body").css("color","white");
+            });
+            $("#but2").click(function(){
+                $("body").css("background-color","white");
+                $("body").css("color","black");
+            });
+        });
+     </script>
+</head>
+<body>
+    <h1> <b>SWITCH BACKGROUND</b></h1>
+    <button id="but1">On</button>
+    <button id="but2">Off</button>
+</body>
+</html>

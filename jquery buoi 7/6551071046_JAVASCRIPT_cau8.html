@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau8</title>
+       <script src ="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+       <script>
+        $(document).ready(function(){
+            var pheptinh;
+            $(".operator").click(function(){
+                pheptinh = $(this).data("op");
+            });
+            $("#bang").click(function(){
+                var num1 = parseFloat($("#num1").val());
+                var num2 = parseFloat($("#num2").val());
+                var result;
+                switch(pheptinh) {
+                    case "+":
+                        result = num1 + num2;
+                        break;
+                    case "-":
+                        result = num1 - num2;
+                        break;  
+                    case "*":
+                        result = num1 * num2;
+                        break;
+                    case "/":
+                        result = num1 / num2;
+                        break;
+                    default:
+                        result = "Phep tinh khong hop le";
+                }
+                $("#result").val(result);
+            });
+        });
+       </script>
+</head>
+<body>
+    <input type = "number" id ="num1" style = "width : 5%">
+    <button class="operator" data-op="+">+</button>
+    <button class="operator" data-op="-">-</button>
+    <button class="operator" data-op="*">*</button>
+    <button class="operator" data-op="/">/</button>
+    <input type = "number" id ="num2" style = "width : 5%">
+    <input type = "button" id ="bang" value = "=">
+    <input type = "number" id ="result" style = "width : 5%">
+</body>
+</html>

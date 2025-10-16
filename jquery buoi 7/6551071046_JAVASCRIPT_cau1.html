@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>JS</title>
+ 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <p id="text">JavaScript Khiem</p>
+    
+    <div>
+        <button id="jsstyle">Submit</button>
+    </div>
+
+    <script>
+
+
+
+        $(document).ready(function(){
+            $("#jsstyle").click(function(){
+                $("#text").css({
+                    "font-size": "26px",
+                    "font-family": "Verdana",
+                    "color": "red"
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

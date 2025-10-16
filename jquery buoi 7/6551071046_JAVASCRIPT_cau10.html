@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau10</title>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            var current = "";
+            var phepTinh;
+            var first;
+    
+            $(".operator").click(function() {
+                if(current === "") return;
+                first = parseFloat(current);
+                phepTinh = $(this).data("op");
+                current = "";
+                $("#num").val("");  
+            });
+
+            $("button[id^='num']").click(function() {
+                current += $(this).text();
+                $("#num").val(current);
+            });
+
+            $("#clear").click(function() {
+               $("#form1")[0].reset();
+                current = "";
+               phepTinh = null;
+                first = null;
+            });
+
+            $("#bang").click(function() {
+                var result;
+                var second = parseFloat(current);
+                    switch (phepTinh) {
+                        case "+":
+                            result = parseFloat(first) + parseFloat(second);
+                            break;
+                        case "-":
+                            result = parseFloat(first) - parseFloat(second);
+                            break;
+                        case "*":
+                             result = parseFloat(first) * parseFloat(second);
+                            break;
+                        case "/":
+                            result = parseFloat(first) / parseFloat(second);
+                            break;
+                        default:
+                            alert("Không hợp lệ!.");
+                    }
+            
+                $("#num").val(result);
+            });
+        });
+
+    </script>
+</head>
+<body>
+    <form id="form1">
+    <input type="number" id="num" style="width: 10%"> <br>
+    <button type ="button" id = "num1">1</button>
+    <button type ="button" id = "num2">2</button>
+    <button type ="button" id = "num3">3</button>
+
+    <button type = "button" class = "operator" data-op = "+">+</button> <br>
+    <button type ="button" id = "num4">4</button>
+    <button type ="button" id = "num5">5</button>
+    <button type ="button" id = "num6">6</button>
+    <button type = "button" class = "operator" data-op = "-">-</button> <br>
+
+     <button type ="button" id = "num7">7</button>
+    <button type ="button" id = "num8">8</button>
+    <button type ="button" id = "num9">9</button>
+    <button type = "button" class = "operator" data-op = "*">*</button> <br>
+
+    <button type ="button" id = "clear">C</button>
+    <button type ="button" id = "num10">0</button>
+    <button type = "button" id ="bang" value = "=">=</button>
+    <button type = "button" class = "operator" data-op = "/">/</button> <br>
+</form>
+
+
+</body>
+</html>

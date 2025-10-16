@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyển hướng đến đường link</title>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            margin: 30px;
+            font-family: Arial, sans-serif;
+        }
+        input, button {
+            padding: 6px 10px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Nhập đường link và nhấn "Submit" để chuyển hướng:</h1>
+
+<form id="linkForm">
+    <input type="text" id="linkInput" placeholder="Nhập đường link (ví dụ: https://gencloud.vn)">
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+$(document).ready(function(){
+
+    $("#linkForm").submit(function(event){
+        event.preventDefault(); 
+
+
+        let link = $("#linkInput").val().trim();
+
+
+        if(link === ""){
+            alert("Vui lòng nhập đường link trước khi Submit!");
+            return;
+        }
+
+        let confirmRedirect = confirm("Bạn có muốn chuyển đến liên kết này không?\n" + link);
+
+
+        if(confirmRedirect){
+       
+            if(!link.startsWith("http://") && !link.startsWith("https://")){
+                link = "https://" + link;
+            }
+            window.location.href = link; 
+        }
+   
+    });
+});
+</script>
+
+</body>
+</html>

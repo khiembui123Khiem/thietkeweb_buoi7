@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Return first and last name from a form</title>
+  
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<form id="form1" onsubmit="return getFormValue()">
+    First name: <input type="text" name="fname" value="David"><br>
+    Last name: <input type="text" name="lname" value="Beckham"><br>
+    <input type="submit" value="Submit">
+</form>
+
+<p id="result"></p>
+
+<script>
+
+
+    // jQuery 
+    $(document).ready(function(){
+        $("#form1").submit(function(event){
+            event.preventDefault(); 
+
+            // Lấy giá trị qua jQuery
+            var fname = $("input[name='fname']").val();
+            var lname = $("input[name='lname']").val();
+
+            // Hiển thị kết quả
+            $("#result").append("<br>Họ và tên: " + fname + " " + lname);
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau11</title>
+     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script>
+       $(document).ready(function(){
+            $("#fileInput").on("change", function(event){
+                var file = event.target.files[0];
+                if(file){
+                    var fileName = file.name;
+                    var fileExt = fileName.substring(fileName.lastIndexOf(".") + 1).toLowerCase();
+                    $("#filename").text("Tên file: " + fileName);
+                    $("#fileExt").text("Phần mở rộng: ." + fileExt);
+                } else {
+                    alert("Không có file nào được chọn.");
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1 font-size = '20px'><b>Upload file để xem thông tin</b></h1>
+
+    <input type="file" id="fileInput">
+    <div id="fileInfo">
+        <p id = "filename"></p>
+         <p id = "fileExt"></p>
+    </div>
+</body>
+</html>

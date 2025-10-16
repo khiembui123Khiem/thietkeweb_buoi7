@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau12</title>
+     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+     <script>
+        $(document).ready(function(){
+            $("#infoPassport").hide();
+            $("#infoCredit").hide();
+
+            $("input[name='passport']").click(function(){
+                var passport = $(this).val();
+                if(passport == "yes"){
+                    $("#infoPassport").show();
+                }else{
+                    $("#infoPassport").hide();
+                }
+            });
+
+            $("input[name='Creditcard']").click(function(){
+                var credit = $(this).val();
+                if(credit == "yes"){
+                    $("#infoCredit").show();
+                }else{
+                    $("#infoCredit").hide();
+                }
+            });
+            $("#form1").submit(function(event){
+                event.preventDefault();
+                alert("Nhập dữ liệu thành công!");
+                $("#form1")[0].reset();
+                $("#infoPassport").hide();
+                $("#infoCredit").hide();
+            });
+     });
+     </script>
+</head>
+<body>
+    <h1>PASSPORT AND CREDIT CARD INFOMATION</h1>
+    <form id = "form1">
+    <button type = "button" id = "passport">PASSPORT</button>
+    <p>Bạn có passport không ?</p>
+    <input type="radio" name="passport" value="yes">Yes
+    <input type="radio" name="passport" value="no">No<br>
+    <div id="infoPassport">
+        <label for = "passNum">Passport number: </label>
+        <input type="text" name="passNum"></p>
+    </div>
+
+    <button type = "button" id = "Creditcard">CREDIT CARD</button>
+    <p>Bạn có thẻ tín dụng không </p>
+    <input type="radio" name="Creditcard" value="yes">Yes
+    <input type="radio" name="Creditcard" value="no">No<br>
+    <div id="infoCredit">
+        <label for = "passCredit">Credit card number: </label>
+        <input type="text" name="passCredit"></p>
+    </div>
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>

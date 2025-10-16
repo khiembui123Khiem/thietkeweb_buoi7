@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Remove items from a dropdown list</title>
+    <style type="text/css">
+        body {
+            margin: 30px;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+        }
+        select, input {
+            padding: 6px 10px;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<form>
+    <label for="colorSelect">Chọn màu:</label><br>
+    <select id="colorSelect">
+        <option>Red</option>
+        <option>Green</option>
+        <option>White</option>
+        <option>Black</option>
+    </select>
+    <br>
+    <input type="button" id="removeColor" value="Select and Remove">
+</form>
+
+<script>
+    $(document).ready(function(){
+    
+        $("#removeColor").click(function(){
+            // Lấy option đang được chọn
+            let selectedOption = $("#colorSelect option:selected");
+            
+            // Kiểm tra có chọn gì không
+            if (selectedOption.length > 0) {
+                alert("Đã xóa: " + selectedOption.text()); // thông báo tên màu bị xóa
+                selectedOption.remove(); // Xóa khỏi danh sách
+            } else {
+                alert("Vui lòng chọn một màu để xóa!");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
